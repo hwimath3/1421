@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이차방정식의 근과 중간값 정리</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>body{font-family:'Inter',sans-serif;background-color:#f8fafc}.math-display{font-size:1.1rem;margin:1.5rem 0;padding:1.2rem;background-color:#fff;border-left:4px solid #3b82f6;border-radius:.5rem}.concept-box{background-color:#eff6ff;border-radius:.75rem;padding:1.5rem;margin-bottom:1.5rem;border:1px solid #dbeafe}.option-label{transition:all .2s;cursor:pointer;display:block}.option-label:hover{background-color:#eff6ff}.page{display:none}.page.active{display:block}</style>
+</head>
+<body class="p-4 sm:p-8 md:p-12 text-slate-800">
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-2xl rounded-3xl p-6 sm:p-10 border border-slate-100">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-slate-900 mb-2">이차방정식의 근과 중간값 정리</h1>
+        <p class="text-center text-slate-500 mb-8">10단계 빌드업 변형문제</p>
+        <div id="page-study" class="page active">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-b pb-2">핵심 원리</h2>
+            <div class="concept-box"><h3 class="text-xl font-bold text-blue-600 mb-3">방정식의 근과 중간값 정리</h3><p class="text-slate-700">$f(x)=x^2-6x+a$가 구간 $(a,b)$에서 근을 가지려면 $f(a) \cdot f(b)<0$</p><div class="math-display">$$f(-3) \cdot f(0) < 0 \text{이면 } (-3,0)\text{에 근 존재}$$</div></div>
+            <div class="concept-box"><h3 class="text-xl font-bold text-blue-600 mb-3">정수 조건</h3><p class="text-slate-700">부등식을 풀어 정수 $a$의 개수를 구합니다.</p></div>
+            <div class="mt-8 mb-4"><label for="username-input" class="block text-sm font-medium text-slate-600 mb-1">학생 이름</label><input type="text" id="username-input" placeholder="이름을 입력하세요" class="w-full p-3 border border-slate-300 rounded-lg"></div>
+            <button onclick="startQuiz()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl mt-2">문제 풀이 시작하기</button>
+        </div>
+        <div id="page-quiz" class="page"><div id="quiz-header" class="mb-6"><div class="flex justify-between items-end mb-2"><span class="text-lg font-bold text-blue-700">Step <span id="current-q-number">1</span></span><span class="text-sm text-slate-400">Total 10 Questions</span></div><div class="w-full bg-slate-100 rounded-full h-2"><div id="progress-bar" class="bg-blue-600 h-2 rounded-full" style="width:0%"></div></div></div><div id="question-area" class="min-h-[250px] p-6 bg-slate-50 rounded-2xl border border-slate-200"><p id="question-text" class="text-xl font-medium text-slate-800 mb-8"></p><div id="options-container" class="space-y-3"></div></div><div id="feedback" class="mt-6 p-4 rounded-xl text-white font-semibold hidden"></div><div class="flex gap-3 mt-8"><button onclick="prevQuestion()" id="prev-btn" class="hidden px-6 bg-slate-200 text-slate-700 font-bold py-4 rounded-xl">이전</button><button onclick="submitAnswer()" id="submit-btn" class="flex-1 bg-slate-900 text-white font-bold py-4 rounded-xl">정답 확인</button><button onclick="nextQuestion()" id="next-btn" class="hidden flex-1 bg-blue-600 text-white font-bold py-4 rounded-xl">다음 단계</button></div></div>
+        <div id="page-results" class="page text-center p-8"><div class="mb-6 text-6xl">🏆</div><h2 class="text-3xl font-extrabold text-slate-800 mb-2">학습 완료!</h2><div class="text-7xl font-black text-blue-600 my-8"><span id="final-score">0</span><span class="text-3xl text-slate-400">/10</span></div><button onclick="window.location.reload()" class="bg-white border-2 border-slate-900 text-slate-900 font-bold py-3 px-8 rounded-xl">다시 도전하기</button></div>
+    </div>
+    <script>
+        let currentQuestionIndex=0,userName="",userAnswers=[];
+        const questions=[
+            {q:"$f(x)=x^2-6x+a$일 때, $f(0)$의 값은?",options:["$a$","$0$","$-6$","$6$"],ans:"$a$",exp:"$f(0)=0^2-6 \\cdot 0+a=a$"},
+            {q:"$f(x)=x^2-6x+a$일 때, $f(-3)$의 값은?",options:["$27+a$","$a-27$","$9+a$","$a-9$"],ans:"$27+a$",exp:"$f(-3)=(-3)^2-6(-3)+a=9+18+a=27+a$"},
+            {q:"중간값 정리에 의해 $(-3,0)$에서 근이 존재하려면?",options:["$f(-3) \\cdot f(0)<0$","$f(-3) \\cdot f(0)>0$","$f(-3)=f(0)$","$f(-3)+f(0)=0$"],ans:"$f(-3) \\cdot f(0)<0$",exp:"부호가 다르면 근이 존재합니다."},
+            {q:"$f(-3)=27+a$, $f(0)=a$이면 $f(-3) \\cdot f(0)<0$은?",options:["$(27+a) \\cdot a<0$","$(27+a)+a<0$","$27+2a<0$","$a^2<0$"],ans:"$(27+a) \\cdot a<0$",exp:"$f(-3) \\cdot f(0)=(27+a) \\cdot a<0$"},
+            {q:"$(27+a) \\cdot a<0$을 만족하는 $a$의 범위는?",options:["$-27<a<0$","$a<-27$ 또는 $a>0$","$a=-27$ 또는 $a=0$","$a>27$"],ans:"$-27<a<0$",exp:"두 근 $a=-27$, $a=0$ 사이에서 음수입니다."},
+            {q:"$-27<a<0$을 만족하는 정수 $a$의 개수는?",options:["26개","27개","28개","25개"],ans:"26개",exp:"$a=-26,-25,...,-2,-1$로 26개입니다."},
+            {q:"$f(x)=x^2-6x+a=0$의 판별식 $D$는?",options:["$36-4a$","$36+4a$","$-36+4a$","$a^2-36$"],ans:"$36-4a$",exp:"$D=(-6)^2-4 \\cdot 1 \\cdot a=36-4a$"},
+            {q:"$f(x)=0$이 실근을 가지려면 $D \\geq 0$, 즉?",options:["$a \\leq 9$","$a \\geq 9$","$a<9$","$a>9$"],ans:"$a \\leq 9$",exp:"$36-4a \\geq 0$이면 $a \\leq 9$"},
+            {q:"$-27<a<0$과 $a \\leq 9$의 공통 범위는?",options:["$-27<a<0$","$-27<a \\leq 9$","$a<0$","$0<a \\leq 9$"],ans:"$-27<a<0$",exp:"$-27<a<0$은 이미 $a \\leq 9$를 만족합니다."},
+            {q:"$x^2-6x+a=0$이 $(-3,0)$에서 적어도 하나의 실근을 갖도록 하는 정수 $a$의 개수는?",options:["26개","27개","25개","28개"],ans:"26개",exp:"$-27<a<0$을 만족하는 정수는 $-26$부터 $-1$까지 26개입니다."}
+        ];
+        userAnswers=new Array(questions.length).fill(null);function renderMath(el){renderMathInElement(el||document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1}],throwOnError:!1})}function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}function startQuiz(){userName=document.getElementById('username-input').value.trim();if(!userName)return alert("이름을 입력해주세요!");showPage('page-quiz');loadQuestion()}function loadQuestion(){const q=questions[currentQuestionIndex];document.getElementById('current-q-number').textContent=currentQuestionIndex+1;document.getElementById('question-text').innerHTML=q.q;document.getElementById('progress-bar').style.width=`${(currentQuestionIndex/questions.length)*100}%`;const oc=document.getElementById('options-container');oc.innerHTML='';const ea=userAnswers[currentQuestionIndex];q.options.forEach(opt=>{const l=document.createElement('label');l.className="option-label block p-4 bg-white border border-slate-200 rounded-xl";l.innerHTML=`<div class="flex items-center"><input type="radio" name="quiz-opt" value="${opt}" class="w-5 h-5 mr-3" ${ea&&ea.selected===opt?'checked':''} ${ea?'disabled':''}><span>${opt}</span></div>`;oc.appendChild(l)});document.getElementById('prev-btn').classList.toggle('hidden',currentQuestionIndex===0);if(ea){showFeedbackUI(ea.isCorrect,q.ans,q.exp);document.getElementById('submit-btn').classList.add('hidden');document.getElementById('next-btn').classList.remove('hidden')}else{document.getElementById('feedback').classList.add('hidden');document.getElementById('submit-btn').classList.remove('hidden');document.getElementById('next-btn').classList.add('hidden')}renderMath(document.getElementById('question-area'))}function showFeedbackUI(c,ans,exp){const fb=document.getElementById('feedback');fb.classList.remove('hidden');fb.className=`mt-6 p-5 rounded-xl text-white ${c?'bg-emerald-500':'bg-rose-500'}`;fb.innerHTML=`<div class="mb-2"><span class="text-2xl mr-2">${c?'🎉':'❌'}</span><span class="font-bold">${c?"정답!":"오답"}</span></div>${!c?`<div class="mb-2">정답: ${ans}</div>`:''}<div class="text-sm opacity-90">${exp}</div>`;renderMath(fb)}function submitAnswer(){const sel=document.querySelector('input[name="quiz-opt"]:checked');if(!sel)return alert("선택해주세요!");const q=questions[currentQuestionIndex];const c=sel.value.replace(/\s/g,'')===q.ans.replace(/\s/g,'');userAnswers[currentQuestionIndex]={selected:sel.value,isCorrect:c};showFeedbackUI(c,q.ans,q.exp);document.querySelectorAll('input[name="quiz-opt"]').forEach(r=>r.disabled=!0);document.getElementById('submit-btn').classList.add('hidden');document.getElementById('next-btn').classList.remove('hidden')}function prevQuestion(){if(currentQuestionIndex>0){currentQuestionIndex--;loadQuestion()}}function nextQuestion(){currentQuestionIndex++;if(currentQuestionIndex<questions.length)loadQuestion();else{showPage('page-results');document.getElementById('final-score').textContent=userAnswers.filter(a=>a&&a.isCorrect).length}}window.onload=()=>renderMath();
+    </script>
+</body>
+</html>
